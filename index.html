@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stempel-Buch">
+<title>Unser Stempel-Buch ⭐</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FFD93D;--orange:#FF6B35;--pink:#FF6B9D;
+    --purple:#A855F7;--blue:#3B82F6;--green:#22C55E;
+    --red:#EF4444;--bg:#FFF9F0;--text:#1E1B2E;--muted:#7C6F8A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);
+    background-image:radial-gradient(circle at 10% 20%,rgba(255,217,61,.15) 0%,transparent 40%),
+      radial-gradient(circle at 90% 80%,rgba(168,85,247,.12) 0%,transparent 40%),
+      radial-gradient(circle at 50% 50%,rgba(255,107,157,.08) 0%,transparent 60%);
+    min-height:100vh;padding:20px;}
+  h1{font-family:'Fredoka One',cursive;text-align:center;font-size:clamp(2rem,6vw,3.2rem);
+    color:var(--orange);text-shadow:3px 3px 0 rgba(255,107,53,.2);margin-bottom:4px;}
+  .subtitle{text-align:center;font-size:1rem;color:var(--muted);font-weight:600;margin-bottom:24px;
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+  .children-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:24px;}
+  .child-tab{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:50px;
+    border:2.5px solid transparent;font-family:'Fredoka One',cursive;font-size:1.1rem;
+    cursor:pointer;transition:all .2s;background:white;box-shadow:0 2px 10px rgba(0,0,0,.07);}
+  .child-tab:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12);}
+  .child-tab.active{color:white!important;box-shadow:0 4px 20px rgba(0,0,0,.2);transform:translateY(-2px);}
+  .child-tab .stamp-mini{font-size:.75rem;font-family:'Nunito',sans-serif;font-weight:800;
+    background:rgba(255,255,255,.3);border-radius:20px;padding:2px 8px;}
+  .icon-btn{width:44px;height:44px;border-radius:50%;border:2.5px dashed #C4B8D4;background:white;
+    font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);transition:all .2s;}
+  .icon-btn:hover{background:#F3F0FF;color:var(--purple);border-color:var(--purple);}
+  .child-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    gap:12px;margin-bottom:24px;background:white;border-radius:20px;padding:16px 22px;
+    box-shadow:0 4px 16px rgba(0,0,0,.07);}
+  .child-name-row{display:flex;align-items:center;gap:12px;}
+  .child-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:1.6rem;flex-shrink:0;}
+  .child-name{font-family:'Fredoka One',cursive;font-size:1.6rem;}
+  .counter-bubble{background:linear-gradient(135deg,var(--orange),var(--pink));color:white;
+    border-radius:50px;padding:10px 22px;font-family:'Fredoka One',cursive;font-size:1.2rem;
+    box-shadow:0 4px 16px rgba(255,107,53,.3);display:flex;align-items:center;gap:6px;}
+  .counter-bubble .num{font-size:1.6rem;line-height:1;}
+  .hdr-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .btn-sm{background:white;border:2px solid #E5E0ED;border-radius:50px;padding:8px 16px;
+    font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;
+    transition:all .2s;color:var(--muted);display:flex;align-items:center;gap:5px;}
+  .btn-sm:hover{background:#FFF0F0;color:var(--red);border-color:var(--red);}
+  .btn-undo{color:var(--blue)!important;border-color:#BFDBFE!important;}
+  .btn-undo:hover{background:#EFF6FF!important;color:var(--blue)!important;border-color:var(--blue)!important;}
+  .btn-undo:disabled{opacity:.35;cursor:not-allowed;}
+  .btn-undo:disabled:hover{background:white!important;border-color:#BFDBFE!important;}
+  .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .section-title{font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--purple);display:flex;align-items:center;gap:8px;}
+  .edit-rewards-btn{background:white;border:2px solid var(--purple);border-radius:50px;padding:7px 16px;
+    font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;
+    color:var(--purple);transition:all .2s;display:flex;align-items:center;gap:6px;}
+  .edit-rewards-btn:hover{background:#F3F0FF;}
+  hr.divider{border:none;border-top:2px dashed #E5E0ED;margin:6px 0 20px;}
+  .tasks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:28px;}
+  .task-card{background:white;border-radius:18px;padding:16px 18px;box-shadow:0 3px 12px rgba(0,0,0,.06);
+    border:2.5px solid transparent;cursor:pointer;transition:all .18s;
+    display:flex;align-items:center;gap:12px;user-select:none;}
+  .task-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.11);}
+  .task-card:active{transform:scale(.97);}
+  .task-icon{width:46px;height:46px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+  .task-info{flex:1;}
+  .task-name{font-weight:800;font-size:.88rem;line-height:1.2;margin-bottom:2px;}
+  .task-pts{font-size:.75rem;color:var(--muted);font-weight:600;}
+  .task-add{width:30px;height:30px;border-radius:50%;border:none;font-size:1.3rem;font-weight:900;
+    cursor:pointer;color:white;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;line-height:1;transition:transform .15s;}
+  .task-add:hover{transform:scale(1.15);}
+  .stamp-board{background:white;border-radius:22px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.07);margin-bottom:28px;}
+  .stamps-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:14px;}
+  @media(max-width:560px){.stamps-grid{grid-template-columns:repeat(5,1fr);}}
+  .stamp{aspect-ratio:1;border-radius:10px;border:2.5px dashed #D1C8E0;
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    background:#FAF7FF;transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+  .stamp.filled{border:2.5px solid transparent;background:linear-gradient(135deg,#FFF9F0,#FFF3E0);
+    animation:stampPop .4s cubic-bezier(.34,1.56,.64,1);}
+  .stamp.milestone{border:2.5px solid gold;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);}
+  @keyframes stampPop{0%{transform:scale(0) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+  .milestone-line{grid-column:span 10;display:flex;align-items:center;gap:8px;padding:6px 2px;}
+  .milestone-badge{display:inline-flex;align-items:center;gap:6px;
+    background:linear-gradient(135deg,#FFF9C4,#FFF3CD);border:2px solid var(--yellow);
+    border-radius:20px;padding:4px 12px;font-weight:800;font-size:.8rem;color:#92600A;white-space:nowrap;}
+  .rewards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:28px;}
+  .reward-card{background:white;border-radius:18px;padding:18px 14px;text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.06);border:2.5px solid transparent;
+    transition:all .2s;position:relative;overflow:hidden;}
+  .reward-card.unlocked{border-color:var(--green);background:linear-gradient(135deg,#F0FFF4,#DCFCE7);}
+  .reward-card.locked{opacity:.48;}
+  .reward-emoji{font-size:2.5rem;margin-bottom:8px;}
+  .reward-name{font-weight:800;font-size:.85rem;margin-bottom:8px;line-height:1.3;}
+  .reward-count{display:inline-flex;align-items:center;gap:4px;background:#F3F0FF;
+    color:var(--purple);border-radius:20px;padding:3px 10px;font-size:.75rem;font-weight:800;margin-bottom:10px;}
+  .unlock-check{position:absolute;top:8px;right:8px;background:var(--green);color:white;
+    border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+  .redeem-btn{display:none;width:100%;padding:8px 0;border:none;border-radius:12px;
+    background:linear-gradient(135deg,var(--green),#16A34A);color:white;
+    font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;cursor:pointer;transition:opacity .2s;}
+  .redeem-btn:hover{opacity:.85;}
+  .reward-card.unlocked .redeem-btn{display:block;}
+  .reward-editor{background:white;border-radius:22px;padding:22px;
+    box-shadow:0 4px 18px rgba(0,0,0,.07);margin-bottom:28px;border:2px solid var(--purple);}
+  .reward-editor-title{font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--purple);margin-bottom:16px;}
+  .reward-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+  .reward-row{display:flex;align-items:center;gap:10px;background:#FAF7FF;border-radius:14px;padding:10px 14px;border:2px solid #E5E0ED;}
+  .reward-row input{border:none;background:transparent;font-family:'Nunito',sans-serif;font-weight:700;font-size:.9rem;outline:none;flex:1;color:var(--text);min-width:0;}
+  .reward-row input.stamps-input{width:54px;flex:none;text-align:center;background:white;border:2px solid #D1C8E0;border-radius:8px;padding:4px 6px;}
+  .reward-row input.stamps-input:focus{border-color:var(--purple);}
+  .reward-row .emoji-input{width:46px;font-size:1.4rem;text-align:center;background:white;border:2px solid #D1C8E0;border-radius:8px;padding:3px;flex:none;}
+  .reward-row .del-btn{width:28px;height:28px;border-radius:50%;border:none;background:#FEE2E2;color:var(--red);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .reward-row .del-btn:hover{background:var(--red);color:white;}
+  .add-reward-btn{display:flex;align-items:center;gap:8px;background:none;border:2px dashed var(--purple);border-radius:14px;padding:10px 18px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;color:var(--purple);cursor:pointer;transition:background .15s;width:100%;}
+  .add-reward-btn:hover{background:#F3F0FF;}
+  .reward-hint{font-size:.78rem;color:var(--muted);font-weight:600;margin-top:10px;}
+  .history-panel{background:white;border-radius:18px;padding:18px 20px;box-shadow:0 3px 12px rgba(0,0,0,.06);margin-bottom:28px;}
+  .history-title{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+  .history-list{display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto;}
+  .history-item{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;padding:6px 10px;border-radius:10px;background:#FAF7FF;}
+  .history-item.stamp-add{border-left:3px solid var(--green);}
+  .history-item.stamp-undo{border-left:3px solid var(--blue);}
+  .history-item.reward-redeem{border-left:3px solid var(--purple);}
+  .history-item .hi-time{color:var(--muted);font-size:.75rem;margin-left:auto;white-space:nowrap;}
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+  .modal-bg.open{display:flex;}
+  .modal{background:white;border-radius:24px;padding:28px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:modalIn .3s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes modalIn{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+  .modal h2{font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--orange);margin-bottom:18px;}
+  .modal input{width:100%;padding:12px 16px;border:2px solid #E5E0ED;border-radius:14px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;outline:none;margin-bottom:12px;transition:border-color .2s;}
+  .modal input:focus{border-color:var(--purple);}
+  .modal-label{font-weight:700;font-size:.85rem;color:var(--muted);margin-bottom:6px;display:block;}
+  .emoji-picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .emoji-opt{width:42px;height:42px;border-radius:12px;border:2px solid #E5E0ED;background:#FAF7FF;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+  .emoji-opt:hover,.emoji-opt.selected{border-color:var(--purple);background:#F3F0FF;transform:scale(1.1);}
+  .color-picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .color-opt{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .15s;}
+  .color-opt:hover,.color-opt.selected{border-color:var(--text);transform:scale(1.15);}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:4px;}
+  .btn-primary{background:linear-gradient(135deg,var(--orange),var(--pink));color:white;border:none;border-radius:50px;padding:11px 24px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;transition:opacity .2s;}
+  .btn-primary:hover{opacity:.88;}
+  .btn-cancel{background:white;color:var(--muted);border:2px solid #E5E0ED;border-radius:50px;padding:11px 20px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;}
+  .btn-cancel:hover{border-color:#C4B8D4;}
+  .redeem-modal-body{text-align:center;padding:8px 0 16px;}
+  .redeem-modal-emoji{font-size:3.5rem;margin-bottom:12px;}
+  .redeem-modal-name{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--text);margin-bottom:8px;}
+  .redeem-modal-info{font-size:.85rem;font-weight:700;color:var(--green);}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:var(--text);color:white;padding:13px 26px;border-radius:50px;font-weight:700;
+    font-size:.95rem;box-shadow:0 8px 28px rgba(0,0,0,.2);z-index:9000;
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:8px;white-space:nowrap;}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+  .confetti-piece{position:fixed;pointer-events:none;animation:confettiFall linear forwards;z-index:9999;}
+  @keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+  .save-indicator{font-size:.78rem;color:var(--green);font-weight:700;display:flex;align-items:center;gap:4px;}
+  .save-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);}
+  /* SETUP */
+  .setup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;padding:20px;}
+  .setup-overlay.open{display:flex;}
+  .setup-box{background:white;border-radius:24px;padding:28px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:modalIn .3s cubic-bezier(.34,1.56,.64,1);}
+  .setup-box h2{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--orange);margin-bottom:6px;}
+  .setup-box p{font-size:.85rem;color:var(--muted);font-weight:600;line-height:1.6;margin-bottom:16px;}
+  .setup-step{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;}
+  .step-num{width:24px;height:24px;border-radius:50%;background:var(--orange);color:white;font-family:'Fredoka One',cursive;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+  .step-text{font-size:.84rem;font-weight:700;color:var(--text);line-height:1.5;}
+  .step-text a{color:var(--blue);}
+  .step-text code{background:#F3F0FF;color:var(--purple);padding:1px 6px;border-radius:5px;font-size:.82rem;}
+  .cfg-label{font-weight:700;font-size:.82rem;color:var(--muted);margin-bottom:5px;display:block;margin-top:10px;}
+  .cfg-input{width:100%;padding:11px 14px;border:2px solid #E5E0ED;border-radius:12px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;outline:none;transition:border-color .2s;}
+  .cfg-input:focus{border-color:var(--purple);}
+  .cfg-error{background:#FEE2E2;color:var(--red);border-radius:10px;padding:9px 13px;font-size:.83rem;font-weight:700;margin-top:8px;display:none;}
+  .sync-badge{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:20px;cursor:pointer;}
+  .sync-badge.cloud{background:#DBEAFE;color:#1D4ED8;}
+  .sync-badge.local{background:#FEF9C3;color:#854D0E;}
+  .sync-badge.syncing{background:#F3F0FF;color:var(--purple);}
+  .sync-badge.error{background:#FEE2E2;color:var(--red);}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<h1>⭐ Unser Stempel-Buch ⭐</h1>
+<p class="subtitle">
+  Sammle Stempel und hol dir deine Belohnung!
+  <span class="sync-badge local" id="syncBadge" onclick="openSetup()" title="Sync-Einstellungen">
+    ☁️ <span id="syncLabel">Nur lokal – tippen zum Einrichten</span>
+  </span>
+</p>
+
+<!-- SETUP OVERLAY -->
+<div class="setup-overlay" id="setupOverlay">
+  <div class="setup-box">
+    <h2>☁️ Sync einrichten</h2>
+    <p>Mit <strong>JSONBin</strong> (kostenlos) werden alle Daten online gespeichert – beide Handys sehen immer denselben Stand.</p>
+    <div class="setup-step"><div class="step-num">1</div><div class="step-text">Geh auf <a href="https://jsonbin.io" target="_blank">jsonbin.io</a> → <strong>„Sign Up"</strong> → kostenloses Konto erstellen</div></div>
+    <div class="setup-step"><div class="step-num">2</div><div class="step-text">Nach dem Login oben rechts auf deinen Namen → <strong>„API Keys"</strong> → den Key kopieren (fängt mit <code>$2b$</code> an)</div></div>
+    <div class="setup-step"><div class="step-num">3</div><div class="step-text">API Key unten eintragen und auf <strong>„Verbinden"</strong> tippen. Den gleichen Key gibst du auch deinem Partner!</div></div>
+    <label class="cfg-label">Dein JSONBin API Key</label>
+    <input class="cfg-input" id="jsonbinKey" placeholder="$2b$10$..." type="password">
+    <div class="cfg-error" id="cfgError"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="connectJsonbin()" style="flex:1">🔗 Verbinden</button>
+      <button class="btn-cancel" onclick="closeSetup()" style="flex:1">Abbrechen</button>
+    </div>
+    <div style="margin-top:12px;padding:10px 14px;background:#F0FFF4;border-radius:10px;font-size:.8rem;font-weight:700;color:#15803D;">
+      ✅ Kostenlos · Kein Abo · Daten gehören dir · Jederzeit löschbar
+    </div>
+  </div>
+</div>
+
+<div class="children-bar" id="childrenBar"></div>
+
+<div id="childView" style="display:none">
+  <div class="child-header">
+    <div class="child-name-row">
+      <div class="child-avatar" id="childAvatar"></div>
+      <div>
+        <div class="child-name" id="childNameDisplay"></div>
+        <div style="font-size:.8rem;color:var(--muted);font-weight:600" id="childProgress"></div>
+      </div>
+    </div>
+    <div class="counter-bubble">🏅 <span class="num" id="totalCount">0</span> Stempel</div>
+    <div class="hdr-actions">
+      <button class="btn-sm btn-undo" id="undoBtn" onclick="undoStamp()" disabled>↩ Rückgängig</button>
+      <button class="btn-sm" onclick="deleteChild()">🗑️ Kind löschen</button>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">✏️ Aufgaben – Stempel verdienen</div>
+    <button class="edit-rewards-btn" onclick="toggleTaskEditor()">
+      <span id="taskEditBtnIcon">✏️</span> <span id="taskEditBtnText">Bearbeiten</span>
+    </button>
+  </div>
+  <hr class="divider">
+  <div class="reward-editor" id="taskEditor" style="display:none">
+    <div class="reward-editor-title">✏️ Aufgaben anpassen</div>
+    <div class="reward-list" id="taskList"></div>
+    <button class="add-reward-btn" onclick="addTaskRow()">＋ Neue Aufgabe hinzufügen</button>
+    <p class="reward-hint">💡 Tipp: Eigene Aufgaben eingeben – z.B. Hausaufgaben, Zähneputzen, Sport!</p>
+  </div>
+  <div class="tasks-grid" id="tasksGrid"></div>
+
+  <div class="stamp-board">
+    <div class="section-title">🎯 Stempel-Karte</div>
+    <div class="stamps-grid" id="stampsGrid"></div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">🎁 Belohnungen</div>
+    <button class="edit-rewards-btn" onclick="toggleRewardEditor()">
+      <span id="editBtnIcon">✏️</span> <span id="editBtnText">Belohnungen bearbeiten</span>
+    </button>
+  </div>
+  <hr class="divider">
+  <div class="reward-editor" id="rewardEditor" style="display:none">
+    <div class="reward-editor-title">✏️ Belohnungen anpassen</div>
+    <div class="reward-list" id="rewardList"></div>
+    <button class="add-reward-btn" onclick="addRewardRow()">＋ Neue Belohnung hinzufügen</button>
+    <p class="reward-hint">💡 Tipp: z.B. 25 Stempel für einen Ausflug oder 80 für ein Kinoticket!</p>
+  </div>
+  <div class="rewards-grid" id="rewardsGrid"></div>
+
+  <div class="history-panel">
+    <div class="history-title">📋 Verlauf</div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<div id="emptyState" style="text-align:center;padding:60px 20px;display:none">
+  <div style="font-size:4rem;margin-bottom:16px">👶</div>
+  <div style="font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--orange);margin-bottom:8px">Noch kein Kind angelegt</div>
+  <div style="color:var(--muted);font-weight:600;margin-bottom:20px">Klick auf das + um ein Kind hinzuzufügen!</div>
+  <button class="btn-primary" onclick="openAddChild()">+ Kind hinzufügen</button>
+</div>
+
+<!-- ADD CHILD MODAL -->
+<div class="modal-bg" id="addChildModal">
+  <div class="modal">
+    <h2>👶 Kind hinzufügen</h2>
+    <label class="modal-label">Name des Kindes</label>
+    <input type="text" id="newChildName" placeholder="z.B. Emma" maxlength="20">
+    <label class="modal-label">Avatar wählen</label>
+    <div class="emoji-picker" id="avatarPicker"></div>
+    <label class="modal-label">Lieblingsfarbe</label>
+    <div class="color-picker" id="colorPicker"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('addChildModal')">Abbrechen</button>
+      <button class="btn-primary" onclick="confirmAddChild()">✅ Hinzufügen</button>
+    </div>
+  </div>
+</div>
+
+<!-- REDEEM MODAL -->
+<div class="modal-bg" id="redeemModal">
+  <div class="modal">
+    <h2>🎉 Belohnung einlösen?</h2>
+    <div class="redeem-modal-body">
+      <div class="redeem-modal-emoji" id="redeemEmoji"></div>
+      <div class="redeem-modal-name" id="redeemName"></div>
+      <div class="redeem-modal-info" id="redeemInfo"></div>
+    </div>
+    <div style="background:#FFF9F0;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:.85rem;font-weight:700;color:var(--muted);line-height:1.5;">
+      ⚠️ Die Stempel für diese Belohnung werden abgezogen. Übrige Stempel bleiben erhalten.
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('redeemModal')">Abbrechen</button>
+      <button class="btn-primary" onclick="confirmRedeem()" style="background:linear-gradient(135deg,#22C55E,#16A34A)">🎁 Einlösen</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE MODAL -->
+<div class="modal-bg" id="confirmModal">
+  <div class="modal">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText" style="color:var(--muted);font-weight:700;font-size:.92rem;margin-bottom:18px;line-height:1.5;"></p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('confirmModal')">Abbrechen</button>
+      <button class="btn-primary" onclick="confirmDeleteChild()" style="background:linear-gradient(135deg,#EF4444,#B91C1C)">🗑️ Ja, löschen</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_TASKS=[
+  {name:"5 Seiten Zahlen üben",    icon:"🔢",bg:"#EFF6FF",accent:"#3B82F6"},
+  {name:"5 Seiten Buchstaben üben",icon:"🔤",bg:"#F0FFF4",accent:"#22C55E"},
+  {name:"Im Haushalt helfen",       icon:"🧹",bg:"#FFF7ED",accent:"#F97316"},
+  {name:"Kochen helfen",            icon:"🍳",bg:"#FFF9F0",accent:"#EAB308"},
+  {name:"Zimmer aufräumen",         icon:"🧸",bg:"#FDF4FF",accent:"#A855F7"},
+  {name:"Eigene Aufgabe",           icon:"⭐",bg:"#FFF0F5",accent:"#EC4899"},
+];
+const DEFAULT_REWARDS=[
+  {stamps:10,icon:"🍬",name:"Eine Süßigkeit aussuchen"},
+  {stamps:20,icon:"💶",name:"1 Euro"},
+  {stamps:30,icon:"🥤",name:"Ein Saft"},
+  {stamps:40,icon:"📺",name:"30 Min. Serie gucken"},
+  {stamps:50,icon:"🎮",name:"1 Std. Spielzeit"},
+];
+const STAMP_EMOJIS=["⭐","🌟","✨","🌸","🦋","🌈","🎈","🎀","💫","🌺"];
+const AVATARS=["🧒","👦","👧","🧑","🐱","🐶","🦊","🐼","🦄","🐸","🐧","🦁"];
+const COLORS=["#FF6B35","#F59E0B","#22C55E","#3B82F6","#A855F7","#EC4899","#06B6D4","#EF4444","#10B981","#8B5CF6"];
+const STORAGE_KEY='stempelbuch_v6';
+const JSONBIN_CFG_KEY='stempelbuch_jsonbin';
+
+let state={children:[],activeId:null,rewards:[...DEFAULT_REWARDS],tasks:[...DEFAULT_TASKS]};
+let newChildAvatar=AVATARS[0],newChildColor=COLORS[0];
+let editorOpen=false,taskEditorOpen=false,pendingRedeem=null;
+let syncCfg=null; // {apiKey, binId}
+let syncTimeout=null;
+
+// ── JSONBIN SETUP ──────────────────────────────────────────
+function loadSyncCfg(){
+  try{const r=localStorage.getItem(JSONBIN_CFG_KEY);if(r)syncCfg=JSON.parse(r);}catch(e){}
+}
+function saveSyncCfg(){localStorage.setItem(JSONBIN_CFG_KEY,JSON.stringify(syncCfg));}
+function openSetup(){
+  document.getElementById('setupOverlay').classList.add('open');
+  if(syncCfg&&syncCfg.apiKey) document.getElementById('jsonbinKey').value=syncCfg.apiKey;
+  document.getElementById('cfgError').style.display='none';
+}
+function closeSetup(){document.getElementById('setupOverlay').classList.remove('open');}
+
+async function connectJsonbin(){
+  const key=document.getElementById('jsonbinKey').value.trim();
+  const err=document.getElementById('cfgError');
+  err.style.display='none';
+  if(!key){err.textContent='Bitte API Key eingeben!';err.style.display='block';return;}
+  setSyncStatus('syncing','Verbinde...');
+  try{
+    // Try to find existing bin or create new one
+    let binId=syncCfg&&syncCfg.binId?syncCfg.binId:null;
+    if(!binId){
+      // Create new bin with current state
+      const res=await fetch('https://api.jsonbin.io/v3/b',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','X-Master-Key':key,'X-Bin-Name':'stempelbuch'},
+        body:JSON.stringify(state)
+      });
+      if(!res.ok) throw new Error('API Key ungültig oder Fehler ('+res.status+')');
+      const data=await res.json();
+      binId=data.metadata.id;
+    } else {
+      // Test existing bin
+      const res=await fetch('https://api.jsonbin.io/v3/b/'+binId+'/latest',{
+        headers:{'X-Master-Key':key}
+      });
+      if(!res.ok) throw new Error('Verbindung fehlgeschlagen ('+res.status+')');
+      const data=await res.json();
+      // Load remote state
+      state=migrateState(data.record);
+      renderAll();
+    }
+    syncCfg={apiKey:key,binId};
+    saveSyncCfg();
+    closeSetup();
+    setSyncStatus('cloud','Synchronisiert ☁️');
+    showToast('☁️ Sync eingerichtet! Gib den gleichen Key deinem Partner.');
+    // Start polling
+    startPolling();
+  }catch(e){
+    err.textContent='Fehler: '+e.message;
+    err.style.display='block';
+    setSyncStatus('local','Nur lokal');
+  }
+}
+
+function setSyncStatus(type,label){
+  const b=document.getElementById('syncBadge'),l=document.getElementById('syncLabel');
+  b.className='sync-badge '+type;
+  l.textContent=label;
+}
+
+// ── POLLING (check for remote changes every 10s) ───────────
+let pollInterval=null;
+function startPolling(){
+  if(pollInterval) clearInterval(pollInterval);
+  pollInterval=setInterval(pullRemote,10000);
+}
+async function pullRemote(){
+  if(!syncCfg) return;
+  try{
+    const res=await fetch('https://api.jsonbin.io/v3/b/'+syncCfg.binId+'/latest',{
+      headers:{'X-Master-Key':syncCfg.apiKey}
+    });
+    if(!res.ok) return;
+    const data=await res.json();
+    const remote=migrateState(data.record);
+    // Only update if remote is newer (compare by a version counter)
+    if(remote._v && (!state._v || remote._v > state._v)){
+      state=remote;
+      renderAll();
+      setSyncStatus('cloud','Synchronisiert ☁️');
+    }
+  }catch(e){}
+}
+
+function migrateState(s){
+  if(!s) s={};
+  if(!s.children) s.children=[];
+  if(!s.rewards||!s.rewards.length) s.rewards=[...DEFAULT_REWARDS];
+  if(!s.tasks||!s.tasks.length) s.tasks=[...DEFAULT_TASKS];
+  s.children.forEach(c=>{if(!c.history)c.history=[];if(c.stamps==null)c.stamps=0;});
+  if(!s._v) s._v=0;
+  return s;
+}
+
+// ── LOCAL + CLOUD SAVE ─────────────────────────────────────
+function loadState(){
+  loadSyncCfg();
+  try{const r=localStorage.getItem(STORAGE_KEY);if(r)state=JSON.parse(r);}catch(e){}
+  state=migrateState(state);
+  if(syncCfg){
+    setSyncStatus('cloud','Synchronisiert ☁️');
+    pullRemote();
+    startPolling();
+  }
+}
+
+async function saveState(){
+  state._v=(state._v||0)+1;
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  setSyncStatus(syncCfg?'syncing':'local', syncCfg?'Speichert...':'Lokal gespeichert ✓');
+  if(syncCfg){
+    // Debounce cloud save by 800ms
+    if(syncTimeout) clearTimeout(syncTimeout);
+    syncTimeout=setTimeout(async()=>{
+      try{
+        await fetch('https://api.jsonbin.io/v3/b/'+syncCfg.binId,{
+          method:'PUT',
+          headers:{'Content-Type':'application/json','X-Master-Key':syncCfg.apiKey},
+          body:JSON.stringify(state)
+        });
+        setSyncStatus('cloud','Synchronisiert ☁️');
+      }catch(e){
+        setSyncStatus('error','Sync-Fehler – lokal gespeichert');
+      }
+    },800);
+  }
+}
+function getChild(id){return state.children.find(c=>c.id===id);}
+function getActive(){return getChild(state.activeId);}
+function sortedRewards(){return [...state.rewards].sort((a,b)=>a.stamps-b.stamps);}
+function timeStr(){
+  const n=new Date();
+  return n.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+
+         n.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+}
+function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function addChild(name,avatar,color){
+  const id='child_'+Date.now();
+  state.children.push({id,name,avatar,color,stamps:0,history:[]});
+  state.activeId=id;saveState();renderAll();
+}
+function deleteChild(){
+  const child=getActive();if(!child)return;
+  document.getElementById('confirmTitle').textContent=child.avatar+' '+child.name+' löschen?';
+  document.getElementById('confirmText').textContent='Alle Stempel und der Verlauf von '+child.name+' werden unwiderruflich gelöscht.';
+  document.getElementById('confirmModal').classList.add('open');
+}
+function confirmDeleteChild(){
+  closeModal('confirmModal');
+  const child=getActive();if(!child)return;
+  state.children=state.children.filter(c=>c.id!==child.id);
+  state.activeId=state.children.length?state.children[0].id:null;
+  saveState();renderAll();
+}
+function selectChild(id){state.activeId=id;saveState();renderAll();}
+
+function addStamp(taskName){
+  const child=getActive();if(!child)return;
+  child.stamps++;
+  child.history.unshift({type:'stamp-add',text:'+1 Stempel: '+taskName,time:timeStr()});
+  if(child.history.length>50)child.history.pop();
+  saveState();renderChildView(child);renderChildrenBar();
+  showToast('+1 Stempel für '+child.name+'!');
+  if(sortedRewards().some(r=>r.stamps===child.stamps))triggerConfetti();
+}
+function undoStamp(){
+  const child=getActive();if(!child||child.stamps<=0)return;
+  child.stamps--;
+  child.history.unshift({type:'stamp-undo',text:'↩ Stempel rückgängig (jetzt: '+child.stamps+')',time:timeStr()});
+  saveState();renderChildView(child);renderChildrenBar();
+  showToast('Letzter Stempel von '+child.name+' entfernt');
+}
+
+function openRedeem(rewardIdx){
+  const child=getActive();if(!child)return;
+  const sr=sortedRewards();
+  const reward=sr[rewardIdx];
+  if(!reward||child.stamps<reward.stamps)return;
+  pendingRedeem={reward,childId:child.id};
+  document.getElementById('redeemEmoji').textContent=reward.icon;
+  document.getElementById('redeemName').textContent=reward.name;
+  document.getElementById('redeemInfo').textContent=
+    child.name+' hat '+child.stamps+' Stempel → nach Einlösen: '+(child.stamps-reward.stamps)+' Stempel';
+  document.getElementById('redeemModal').classList.add('open');
+}
+function confirmRedeem(){
+  if(!pendingRedeem)return;
+  const child=getChild(pendingRedeem.childId);
+  const reward=pendingRedeem.reward;
+  if(!child||child.stamps<reward.stamps){closeModal('redeemModal');return;}
+  const before=child.stamps;
+  child.stamps-=reward.stamps;
+  child.history.unshift({type:'reward-redeem',
+    text:'🎁 Eingelöst: '+reward.icon+' '+reward.name+' (-'+reward.stamps+' Stempel, jetzt: '+child.stamps+')',
+    time:timeStr()});
+  closeModal('redeemModal');saveState();renderAll();
+  showToast(reward.icon+' '+reward.name+' eingelöst!');
+  triggerConfetti();pendingRedeem=null;
+}
+
+
+function toggleTaskEditor(){
+  taskEditorOpen=!taskEditorOpen;
+  document.getElementById('taskEditor').style.display=taskEditorOpen?'':'none';
+  document.getElementById('taskEditBtnIcon').textContent=taskEditorOpen?'✅':'✏️';
+  document.getElementById('taskEditBtnText').textContent=taskEditorOpen?'Fertig':'Bearbeiten';
+  if(taskEditorOpen)renderTaskEditor();
+}
+function renderTaskEditor(){
+  const ACCENT_COLORS=["#3B82F6","#22C55E","#F97316","#EAB308","#A855F7","#EC4899","#06B6D4","#EF4444","#10B981","#8B5CF6"];
+  document.getElementById('taskList').innerHTML=state.tasks.map((t,i)=>`
+    <div class="reward-row">
+      <input class="emoji-input" type="text" value="${escH(t.icon)}" maxlength="2"
+        onblur="updateTask(${i},'icon',this.value)">
+      <input type="text" value="${escH(t.name)}" placeholder="Aufgabe eingeben..."
+        onblur="updateTask(${i},'name',this.value)">
+      <button class="del-btn" onclick="deleteTask(${i})">✕</button>
+    </div>
+  `).join('');
+}
+function updateTask(idx,field,val){
+  if(state.tasks[idx]) state.tasks[idx][field]=val;
+  saveState();
+  renderChildView(getActive());
+}
+function deleteTask(idx){
+  state.tasks.splice(idx,1);
+  saveState();renderTaskEditor();renderChildView(getActive());
+}
+function addTaskRow(){
+  const accents=["#3B82F6","#22C55E","#F97316","#EAB308","#A855F7","#EC4899"];
+  state.tasks.push({name:"Neue Aufgabe",icon:"⭐",bg:"#FFF9F0",accent:accents[state.tasks.length%accents.length]});
+  saveState();renderTaskEditor();renderChildView(getActive());
+  setTimeout(()=>document.getElementById('taskList').lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'}),100);
+}
+
+function toggleRewardEditor(){
+  editorOpen=!editorOpen;
+  document.getElementById('rewardEditor').style.display=editorOpen?'':'none';
+  document.getElementById('editBtnIcon').textContent=editorOpen?'✅':'✏️';
+  document.getElementById('editBtnText').textContent=editorOpen?'Fertig':'Belohnungen bearbeiten';
+  if(editorOpen)renderRewardEditor();
+}
+function renderRewardEditor(){
+  document.getElementById('rewardList').innerHTML=sortedRewards().map((r,i)=>`
+    <div class="reward-row">
+      <input class="emoji-input" type="text" value="${escH(r.icon)}" maxlength="2" onblur="updateReward(${i},'icon',this.value)">
+      <input type="text" value="${escH(r.name)}" placeholder="Belohnung..." onblur="updateReward(${i},'name',this.value)">
+      <input class="stamps-input" type="number" value="${r.stamps}" min="1" max="9999" onblur="updateReward(${i},'stamps',parseInt(this.value)||1)">
+      <span style="font-size:.75rem;color:var(--muted);font-weight:700">⭐</span>
+      <button class="del-btn" onclick="deleteReward(${i})">✕</button>
+    </div>
+  `).join('');
+}
+function updateReward(idx,field,val){
+  const sr=sortedRewards(),orig=sr[idx];
+  const ri=state.rewards.findIndex(r=>r.stamps===orig.stamps&&r.name===orig.name);
+  if(ri>=0)state.rewards[ri][field]=val;
+  saveState();renderRewardsGrid(getActive());renderStampsGrid(getActive());
+}
+function deleteReward(idx){
+  const sr=sortedRewards(),orig=sr[idx];
+  state.rewards=state.rewards.filter(r=>!(r.stamps===orig.stamps&&r.name===orig.name));
+  saveState();renderRewardEditor();renderRewardsGrid(getActive());renderStampsGrid(getActive());
+}
+function addRewardRow(){
+  const max=state.rewards.length?Math.max(...state.rewards.map(r=>r.stamps))+10:10;
+  state.rewards.push({stamps:max,icon:'🎁',name:'Neue Belohnung'});
+  saveState();renderRewardEditor();renderRewardsGrid(getActive());renderStampsGrid(getActive());
+  setTimeout(()=>document.getElementById('rewardList').lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'}),100);
+}
+
+function renderAll(){
+  renderChildrenBar();
+  const child=getActive();
+  if(child){
+    document.getElementById('childView').style.display='';
+    document.getElementById('emptyState').style.display='none';
+    renderChildView(child);
+  }else{
+    document.getElementById('childView').style.display='none';
+    document.getElementById('emptyState').style.display='';
+  }
+}
+function renderChildrenBar(){
+  document.getElementById('childrenBar').innerHTML=
+    state.children.map(c=>`
+      <div class="child-tab ${c.id===state.activeId?'active':''}"
+           style="color:${c.id===state.activeId?'white':c.color};
+                  background:${c.id===state.activeId?c.color:'white'};
+                  border-color:${c.color}44"
+           onclick="selectChild('${c.id}')">
+        ${c.avatar} ${escH(c.name)}<span class="stamp-mini">${c.stamps} ⭐</span>
+      </div>
+    `).join('')
+    +`<button class="icon-btn" onclick="openAddChild()" title="Kind hinzufügen">+</button>`;
+}
+function renderChildView(child){
+  const av=document.getElementById('childAvatar');
+  av.textContent=child.avatar;av.style.background=child.color+'22';
+  document.getElementById('childNameDisplay').textContent=child.name;
+  document.getElementById('childNameDisplay').style.color=child.color;
+  document.getElementById('totalCount').textContent=child.stamps;
+  document.getElementById('undoBtn').disabled=child.stamps<=0;
+  const sr=sortedRewards();
+  const nextR=sr.find(r=>r.stamps>child.stamps);
+  document.getElementById('childProgress').textContent=nextR
+    ?'Noch '+(nextR.stamps-child.stamps)+' Stempel bis: '+nextR.icon+' '+nextR.name
+    :'🎉 Alle Belohnungen erreichbar!';
+  document.getElementById('tasksGrid').innerHTML=state.tasks.map((t,i)=>`
+    <div class="task-card" onclick="addStamp('${escH(t.name)}')" style="border-color:${t.accent}33">
+      <div class="task-icon" style="background:${t.bg}">${t.icon}</div>
+      <div class="task-info"><div class="task-name">${t.name}</div><div class="task-pts">+1 Stempel</div></div>
+      <button class="task-add" style="background:${t.accent}">+</button>
+    </div>
+  `).join('');
+  renderStampsGrid(child);renderRewardsGrid(child);renderHistory(child);
+  if(editorOpen)renderRewardEditor();
+  if(taskEditorOpen)renderTaskEditor();
+}
+function renderStampsGrid(child){
+  if(!child)return;
+  const sr=sortedRewards();
+  const maxMile=sr.length?Math.max(...sr.map(r=>r.stamps)):50;
+  const showUpTo=child.stamps>maxMile?child.stamps+5:Math.max((Math.floor(child.stamps/10)+1)*10,sr[0]?.stamps||10);
+  let html='';
+  for(let i=1;i<=showUpTo;i++){
+    if(i>1){const r=sr.find(r=>r.stamps===i-1);if(r){const ok=child.stamps>=r.stamps;
+      html+=`<div class="milestone-line" style="grid-column:span 10"><div class="milestone-badge">${r.icon} ${r.stamps} Stempel: ${escH(r.name)} ${ok?'✅':'🔒'}</div></div>`;}}
+    const filled=i<=child.stamps,mile=sr.some(r=>r.stamps===i);
+    const em=filled?STAMP_EMOJIS[(i-1)%STAMP_EMOJIS.length]:(mile?'🏆':'');
+    html+=`<div class="stamp ${filled?'filled':''} ${mile?'milestone':''}">${em}</div>`;
+  }
+  document.getElementById('stampsGrid').innerHTML=html;
+}
+function renderRewardsGrid(child){
+  if(!child)return;
+  document.getElementById('rewardsGrid').innerHTML=sortedRewards().map((r,i)=>{
+    const ok=child.stamps>=r.stamps;
+    return`<div class="reward-card ${ok?'unlocked':'locked'}">
+      ${ok?'<div class="unlock-check">✓</div>':''}
+      <div class="reward-emoji">${r.icon}</div>
+      <div class="reward-name">${escH(r.name)}</div>
+      <div class="reward-count">⭐ ${r.stamps} Stempel</div>
+      <button class="redeem-btn" onclick="openRedeem(${i})">🎁 Einlösen</button>
+    </div>`;
+  }).join('');
+}
+function renderHistory(child){
+  if(!child||!child.history||!child.history.length){
+    document.getElementById('historyList').innerHTML='<div style="color:var(--muted);font-size:.82rem;font-weight:600;padding:6px 10px">Noch keine Aktionen.</div>';return;
+  }
+  const icons={'stamp-add':'🟢','stamp-undo':'🔵','reward-redeem':'🟣'};
+  document.getElementById('historyList').innerHTML=(Array.isArray(child.history)?child.history:[]).slice(0,20).map(h=>`
+    <div class="history-item ${h.type}">
+      <span>${icons[h.type]||'⚪'}</span><span>${escH(h.text)}</span>
+      <span class="hi-time">${h.time}</span>
+    </div>
+  `).join('');
+}
+
+function openAddChild(){
+  newChildAvatar=AVATARS[0];newChildColor=COLORS[0];
+  document.getElementById('newChildName').value='';
+  document.getElementById('avatarPicker').innerHTML=AVATARS.map((a,i)=>
+    `<div class="emoji-opt ${i===0?'selected':''}" onclick="pickAvatar(this,'${a}')">${a}</div>`).join('');
+  document.getElementById('colorPicker').innerHTML=COLORS.map((c,i)=>
+    `<div class="color-opt ${i===0?'selected':''}" style="background:${c}" onclick="pickColor(this,'${c}')"></div>`).join('');
+  document.getElementById('addChildModal').classList.add('open');
+  setTimeout(()=>document.getElementById('newChildName').focus(),100);
+}
+function pickAvatar(el,a){document.querySelectorAll('.emoji-opt').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');newChildAvatar=a;}
+function pickColor(el,c){document.querySelectorAll('.color-opt').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');newChildColor=c;}
+function confirmAddChild(){
+  const name=document.getElementById('newChildName').value.trim();
+  if(!name){document.getElementById('newChildName').focus();return;}
+  addChild(name,newChildAvatar,newChildColor);
+  closeModal('addChildModal');
+  showToast(newChildAvatar+' '+name+' wurde hinzugefügt!');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+document.querySelectorAll('.modal-bg').forEach(bg=>
+  bg.addEventListener('click',e=>{if(e.target===bg)bg.classList.remove('open');}));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));
+  if(e.key==='Enter'&&document.getElementById('addChildModal').classList.contains('open'))confirmAddChild();
+});
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent='✅ '+msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+function triggerConfetti(){
+  const colors=['#FFD93D','#FF6B35','#FF6B9D','#A855F7','#3B82F6','#22C55E'];
+  for(let i=0;i<70;i++){
+    const c=document.createElement('div');c.className='confetti-piece';
+    c.style.cssText=`left:${Math.random()*100}vw;top:-10px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${1.2+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s;
+      width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;
+      border-radius:${Math.random()>.5?'50%':'3px'};`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3200);
+  }
+}
+
+loadState();renderAll();
+</script>
+</body>
+</html>
