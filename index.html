@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -201,9 +202,12 @@
     <p>Mit <strong>JSONBin</strong> (kostenlos) werden alle Daten online gespeichert – beide Handys sehen immer denselben Stand.</p>
     <div class="setup-step"><div class="step-num">1</div><div class="step-text">Geh auf <a href="https://jsonbin.io" target="_blank">jsonbin.io</a> → <strong>„Sign Up"</strong> → kostenloses Konto erstellen</div></div>
     <div class="setup-step"><div class="step-num">2</div><div class="step-text">Nach dem Login oben rechts auf deinen Namen → <strong>„API Keys"</strong> → den Key kopieren (fängt mit <code>$2b$</code> an)</div></div>
-    <div class="setup-step"><div class="step-num">3</div><div class="step-text">API Key unten eintragen und auf <strong>„Verbinden"</strong> tippen. Den gleichen Key gibst du auch deinem Partner!</div></div>
+    <div class="setup-step"><div class="step-num">3</div><div class="step-text">API Key unten eintragen und auf <strong>„Verbinden"</strong> tippen. Auf dem <strong>ersten</strong> Gerät das Feld „Bin ID" leer lassen. Die erscheinende Bin ID dann zusammen mit dem Key auf <strong>jedem weiteren</strong> Gerät eintragen!</div></div>
     <label class="cfg-label">Dein JSONBin API Key</label>
     <input class="cfg-input" id="jsonbinKey" placeholder="$2b$10$..." type="password">
+    <label class="cfg-label" style="margin-top:10px">Bin ID (nur ab dem 2. Gerät nötig)</label>
+    <input class="cfg-input" id="jsonbinBinId" placeholder="z.B. 6839a1f2...">
+    <div class="cfg-error" id="binIdInfo" style="display:none;background:#EFF6FF;color:#1D4ED8;border-radius:8px;padding:8px 12px;font-size:.8rem;font-weight:700;margin-top:8px;"></div>
     <div class="cfg-error" id="cfgError"></div>
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
       <button class="btn-primary" onclick="connectJsonbin()" style="flex:1">🔗 Verbinden</button>
@@ -367,19 +371,24 @@ function saveSyncCfg(){localStorage.setItem(JSONBIN_CFG_KEY,JSON.stringify(syncC
 function openSetup(){
   document.getElementById('setupOverlay').classList.add('open');
   if(syncCfg&&syncCfg.apiKey) document.getElementById('jsonbinKey').value=syncCfg.apiKey;
+  if(syncCfg&&syncCfg.binId) document.getElementById('jsonbinBinId').value=syncCfg.binId;
   document.getElementById('cfgError').style.display='none';
 }
 function closeSetup(){document.getElementById('setupOverlay').classList.remove('open');}
 
 async function connectJsonbin(){
   const key=document.getElementById('jsonbinKey').value.trim();
+  const manualBinId=document.getElementById('jsonbinBinId').value.trim();
   const err=document.getElementById('cfgError');
+  const info=document.getElementById('binIdInfo');
   err.style.display='none';
+  info.style.display='none';
   if(!key){err.textContent='Bitte API Key eingeben!';err.style.display='block';return;}
   setSyncStatus('syncing','Verbinde...');
   try{
-    // Try to find existing bin or create new one
-    let binId=syncCfg&&syncCfg.binId?syncCfg.binId:null;
+    // Priority: manually entered binId > previously saved binId > create new
+    let binId=manualBinId||(syncCfg&&syncCfg.binId?syncCfg.binId:null);
+    let isNewBin=false;
     if(!binId){
       // Create new bin with current state
       const res=await fetch('https://api.jsonbin.io/v3/b',{
@@ -390,12 +399,13 @@ async function connectJsonbin(){
       if(!res.ok) throw new Error('API Key ungültig oder Fehler ('+res.status+')');
       const data=await res.json();
       binId=data.metadata.id;
+      isNewBin=true;
     } else {
       // Test existing bin
       const res=await fetch('https://api.jsonbin.io/v3/b/'+binId+'/latest',{
         headers:{'X-Master-Key':key}
       });
-      if(!res.ok) throw new Error('Verbindung fehlgeschlagen ('+res.status+')');
+      if(!res.ok) throw new Error('Verbindung fehlgeschlagen ('+res.status+'). Prüfe Bin ID und Key.');
       const data=await res.json();
       // Load remote state
       state=migrateState(data.record);
@@ -403,9 +413,15 @@ async function connectJsonbin(){
     }
     syncCfg={apiKey:key,binId};
     saveSyncCfg();
-    closeSetup();
     setSyncStatus('cloud','Synchronisiert ☁️');
-    showToast('☁️ Sync eingerichtet! Gib den gleichen Key deinem Partner.');
+    if(isNewBin){
+      info.style.display='block';
+      info.innerHTML='✅ Verbunden! Deine <strong>Bin ID</strong> lautet:<br><code style="font-size:.95rem;word-break:break-all;">'+binId+'</code><br>Trag diese ID zusammen mit dem Key auf jedem weiteren Gerät ein.';
+      showToast('☁️ Sync eingerichtet! Bin ID siehe oben.');
+    } else {
+      closeSetup();
+      showToast('☁️ Mit bestehendem Sync verbunden!');
+    }
     // Start polling
     startPolling();
   }catch(e){
